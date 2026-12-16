@@ -1,0 +1,11 @@
+[
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos), made with the official installer (mix phx.new)",
+  ".ddev.site, its mail caught at https://",
+  "\"` runs mix in it,",
+  "` says what the app is; `--run \"",
+  "` sets up webship-js with the Phoenix step pack; `--run` runs the suite.",
+  "`bash cmd-phoenix-project.sh",
+  "`bash cmd-tools-phoenix-mix.sh",
+  "`bash cmd-tools-testing.sh",
+  "served by the web container) at https://"
+]
