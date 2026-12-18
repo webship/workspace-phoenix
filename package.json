@@ -1,6 +1,6 @@
 {
   "name": "@webship.co/workspace-phoenix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Phoenix for Webship Workspace: the builder (`cmd-phoenix-project.sh`, an app made with the official installer, mix phx.new, and the official generators: the authentication, with a login by password or by a link sent by email, and a list of products, as live pages or pages rendered on each request) and the mix tool in every sites folder, Elixir from the official image in the container, the default accounts, the Phoenix step pack wired into the testing setup, and its AI items in their folders: two agents, a skill, a command and two prompts.",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
