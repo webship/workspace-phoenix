@@ -1,5 +1,9 @@
 # @webship.co/workspace-phoenix
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-phoenix) · [GitHub](https://github.com/webship/workspace-phoenix) · [Issues](https://github.com/webship/workspace-phoenix/issues) · [Changelog](https://github.com/webship/workspace-phoenix/blob/1.0.x/CHANGELOG.md) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/phoenix) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Phoenix for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that
 makes a real Phoenix app in a container with the official installer (`mix phx.new`) and the official
 generators — the authentication (`mix phx.gen.auth`: register, log in with a password or with a link
@@ -18,7 +22,7 @@ way the Phoenix plugin runs its own: a generic container project whose web conta
 Elixir and Erlang/OTP are copied into the web container from the official Elixir image when its image
 is built.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -27,6 +31,8 @@ bash core/scripts/plugins.sh --activate phoenix --with-needs                    
 bash core/scripts/plugins.sh --install phoenix                                       # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure phoenix                                     # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require phoenix --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is
 idempotent. `--uninstall` removes what it placed; an AI item you edited stays.
