@@ -1,0 +1,12 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos), made with the official installer (mix phx.new)": "--install --add-users` depuis un dossier de sites (dev, test, sandboxes, demos), créée avec l'installateur officiel (mix phx.new)",
+  ".ddev.site, its mail caught at https://": ".ddev.site, ses e-mails interceptés à https://",
+  "\"` runs mix in it,": "\"` y lance mix,",
+  "` says what the app is; `--run \"": "` dit ce qu'est l'application ; `--run \"",
+  "` sets up webship-js with the Phoenix step pack; `--run` runs the suite.": "` installe webship-js avec le pack d'étapes Phoenix ; `--run` lance la suite.",
+  "`bash cmd-phoenix-project.sh": "`bash cmd-phoenix-project.sh",
+  "`bash cmd-tools-phoenix-mix.sh": "`bash cmd-tools-phoenix-mix.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "served by the web container) at https://": "servie par le conteneur web) à https://",
+  "Phoenix": "Phoenix"
+}
