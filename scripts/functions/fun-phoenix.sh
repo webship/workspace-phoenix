@@ -22,7 +22,7 @@
 
 # The step pack a Phoenix app is tested with, and the release line it is required at.
 readonly PHOENIX_STEPS_PACKAGE='@webship-js/phoenix-steps';
-readonly PHOENIX_STEPS_VERSION='^2.0.0';
+readonly PHOENIX_STEPS_VERSION='^2.0.2';
 
 # Where the app lives in the web container, and the port its server listens on.
 readonly PHOENIX_SITE='/var/www/html/site';
@@ -92,7 +92,7 @@ function phoenix_enter_project() {
 
 # What the container tool is told about the app: Elixir in the web image, the router sends the
 # project's address to the app's server, which the web container runs as a daemon; the web container
-# is capped at 1.5 GB.
+# and the database are capped at 1 GB each.
 function phoenix_write_ddev_config() {
   local project_path="$1" views="$2";
   mkdir -p "${project_path}/.ddev/web-build" || return 1 ;
@@ -135,7 +135,9 @@ DOCKEREOF
 # Written by the Phoenix builder of the workspace.
 services:
   web:
-    mem_limit: 1536m
+    mem_limit: 1g
+  db:
+    mem_limit: 1g
 YAMLEOF
   cat > "${project_path}/.ddev/phoenix-serve.sh" <<SERVEEOF
 #!/usr/bin/env bash

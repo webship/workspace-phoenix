@@ -73,7 +73,7 @@ test('the functions carry the names the core\'s tools look for, and build the ap
   assert.match(src, /mix run priv\/repo\/webship_accounts\.exs/, 'the accounts are written by the step pack\'s script');
   assert.match(src, /http: \[ip: \{0, 0, 0, 0\}/, 'the development server answers from outside its container');
   assert.match(src, /Swoosh\.Adapters\.SMTP/, 'the mail goes to the mail catcher');
-  assert.match(src, /mem_limit: 1536m/, 'the web container is capped');
+  assert.match(src, /web:\n\s+mem_limit: 1g\n\s+db:\n\s+mem_limit: 1g/, 'the web and database containers are capped');
   assert.match(src, /web_extra_daemons:/, 'the app is served by the web container');
   assert.match(src, /exec mix phx\.server/, 'the app is served by its own server');
   assert.match(src, /fuser -k -TERM \$\{PHOENIX_PORT\}\/tcp/, 'a server that keeps the port is stopped by its port, never by a pattern');
