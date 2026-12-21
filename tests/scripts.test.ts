@@ -107,7 +107,7 @@ test('the container config: Elixir from the official image, the app\'s server be
   assert.match(config, /container_port: 4000\n\s+http_port: 80\n\s+https_port: 443/);
   assert.match(config, /command: "bash \/var\/www\/html\/\.ddev\/phoenix-serve\.sh"/);
   assert.match(fs.readFileSync(path.join(p.dir, '.ddev', 'web-build', 'Dockerfile.phoenix'), 'utf8'), /COPY --from=elixir:\d+\.\d+\.\d+-otp-\d+-slim \/usr\/local\/lib\/erlang \/usr\/local\/lib\/erlang/);
-  assert.match(fs.readFileSync(path.join(p.dir, '.ddev', 'docker-compose.phoenix-memory.yaml'), 'utf8'), /mem_limit: 1536m/);
+  assert.match(fs.readFileSync(path.join(p.dir, '.ddev', 'docker-compose.phoenix-memory.yaml'), 'utf8'), /web:\n\s+mem_limit: 1g\n\s+db:\n\s+mem_limit: 1g/);
   assert.strictEqual(fs.readFileSync(path.join(p.dir, '.ddev', 'phoenix-views'), 'utf8'), 'controller\n');
   const envFile = path.join(p.dir, '.ddev', 'phoenix-env');
   const settings = fs.readFileSync(envFile, 'utf8');
@@ -160,7 +160,7 @@ test('the testing hook wires the pack, the tags, the session settings, the mailb
   let r = bash(`testing_configure_phoenix ${p.dir}`, env);
   assert.strictEqual(r.status, 0, r.stderr + r.stdout);
   const pkg = JSON.parse(fs.readFileSync(path.join(p.dir, 'package.json'), 'utf8'));
-  assert.strictEqual(pkg.devDependencies['@webship-js/phoenix-steps'], '^2.0.0');
+  assert.strictEqual(pkg.devDependencies['@webship-js/phoenix-steps'], '^2.0.2');
   const cucumber = fs.readFileSync(path.join(p.dir, 'cucumber.js'), 'utf8');
   assert.match(cucumber, /'node_modules\/webship-js\/tests\/step-definitions\/\*\*\/\*\.js',.*\n\s+'node_modules\/@webship-js\/phoenix-steps\/tests\/step-definitions\/\*\*\/\*\.js',/, 'the pack after webship-js');
   assert.match(cucumber, /tags: process\.env\.CUCUMBER_TAGS \|\| 'not @wip and not @must-fail and not @development and not @controller',/, 'live pages leave out the scenarios of pages rendered on each request');

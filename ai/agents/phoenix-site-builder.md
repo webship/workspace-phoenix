@@ -41,7 +41,7 @@ bash cmd-phoenix-project.sh myapp --install --add-users
 The app answers at `https://<name>.ddev.site`, its mail at `https://<name>.ddev.site:8026`. The build makes
 a container project of type `generic` with a PostgreSQL database (no web server of its own: the router
 sends the project's address to the app's server on port 4000, which the web container runs as a daemon),
-capped at 1.5 GB. The web image gets Elixir and Erlang/OTP from the official Elixir image (the first build
+capped at 1 GB, the database too. The web image gets Elixir and Erlang/OTP from the official Elixir image (the first build
 of an image takes a few minutes). The app is made in `site/` with the official installer (`mix phx.new`)
 and generators (`mix phx.gen.auth`, then `mix phx.gen.live` or `mix phx.gen.html`), with the step pack's
 page that fails (`/failing`, for the 500 page) and its script of the accounts. Its settings (the database,

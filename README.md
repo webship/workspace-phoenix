@@ -96,7 +96,7 @@ this:
 
 | | WordPress (the reference) | Phoenix |
 | --- | --- | --- |
-| Project | `--project-type=wordpress` | `--project-type=generic --webserver-type=generic --docroot=""` with a PostgreSQL database (`postgres:17`, the installer's default): the router sends the project's address to the app's server on port 4000, which the web container runs as a daemon (`MIX_ENV=prod`, or the development server); the web container is capped at 1.5 GB |
+| Project | `--project-type=wordpress` | `--project-type=generic --webserver-type=generic --docroot=""` with a PostgreSQL database (`postgres:17`, the installer's default): the router sends the project's address to the app's server on port 4000, which the web container runs as a daemon (`MIX_ENV=prod`, or the development server); the web and database containers are capped at 1 GB each |
 | Language | PHP of the web image | Elixir and Erlang/OTP copied from the official Elixir image (`.ddev/web-build/Dockerfile.phoenix`), with Hex, rebar and the installer; the C tools the password hashing library compiles with |
 | Layout | The site at the project root | The app in `site/`, the testing stack at the top of the project: the app's own files stay apart |
 | Recognised by | The DDEV project type | Its claim, `.ddev/config.phoenix.yaml` (the daemon and the port), and `.ddev/phoenix-views` (`live` or `controller`) |
